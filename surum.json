@@ -1,8 +1,8 @@
 {
- "surum": 306,
- "dosya": "kul-hatti-mobil-306.zip",
- "sha256": "1ebdf9ccc24f41a8f3d077c8210035c1a0eb045b2cf14773d33cea087014c83f",
- "boyut": 239706,
+ "surum": 307,
+ "dosya": "kul-hatti-mobil-307.zip",
+ "sha256": "acf0f9413029ce9faa8f057ed77ba58784a389f95fec5980000508fff9264ca7",
+ "boyut": 243704,
  "apk": 4,
- "not": "Silahlar düzgün görünüyor, zıplama düğmesi, kapılar, TECHNOPAT"
+ "not": "Yeni yüklenme ekranları, ping düzeltmesi"
 }
