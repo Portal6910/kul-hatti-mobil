@@ -1,0 +1,38 @@
+name: Mac paketi
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python yap.py mac
+        working-directory: macvelinux
+      - name: Iki islemcide dene
+        working-directory: macvelinux
+        run: |
+          R="$PWD/cikti/dmg/KUL HATTI.app/Contents/Resources"
+          KH_RESIM="$PWD/cikti/menu-arm.png" "$R/python-arm64/bin/python3" dene.py "$R"
+          softwareupdate --install-rosetta --agree-to-license || true
+          KH_RESIM="$PWD/cikti/menu-intel.png" arch -x86_64 "$R/python-x86_64/bin/python3" dene.py "$R"
+      - name: Gercek pencerede ac
+        working-directory: macvelinux
+        run: |
+          hdiutil attach cikti/KUL-HATTI-Mac.dmg -mountpoint /tmp/kh
+          cp -R "/tmp/kh/KUL HATTI.app" /Applications/
+          open "/Applications/KUL HATTI.app"
+          for i in 1 2 3 4; do sleep 12; screencapture -x "cikti/ekran$i.png" || true; done
+          ps ax | grep "[a]c.py"
+          test ! -f "$HOME/Library/Application Support/KUL HATTI/hata.txt" || { cat "$HOME/Library/Application Support/KUL HATTI/hata.txt"; exit 1; }
+          codesign --verify --deep --strict "/Applications/KUL HATTI.app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KUL-HATTI-Mac
+          path: |
+            macvelinux/cikti/*.dmg
+            macvelinux/cikti/*.png
