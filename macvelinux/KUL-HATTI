@@ -1,0 +1,15 @@
+#!/bin/sh
+# KUL HATTI: islemciye uygun Python'u secer, oyunu acar (Mac ve Linux)
+KH="$0"
+while [ -L "$KH" ]; do
+  L=$(readlink "$KH"); case "$L" in /*) KH="$L" ;; *) KH="$(dirname "$KH")/$L" ;; esac
+done
+D="$(cd "$(dirname "$KH")" && pwd)"
+export KH_ACICI="$D/$(basename "$KH")"
+[ -d "$D/../Resources" ] && D="$(cd "$D/../Resources" && pwd)"
+A="$(uname -m)"; [ "$A" = aarch64 ] && A=arm64
+# Rosetta ile acildiysa da asil islemcinin Python'u calissin
+[ "$(uname -s)" = Darwin ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] && A=arm64
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUTF8=1
+unset PYTHONHOME PYTHONPATH
+exec "$D/python-$A/bin/python3" "$D/ac.py"
