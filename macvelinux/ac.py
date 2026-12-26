@@ -36,6 +36,21 @@ def install():
         os.replace(os.path.join(GAME, n + ".yeni"), os.path.join(GAME, n))
 
 
+def shortcut():
+    """Linux'ta uygulama menüsüne oyunun kısayolunu koyar; klasör taşınırsa sonraki açılışta düzelir."""
+    exe = os.environ.get("KH_ACICI")
+    if sys.platform != "linux" or not exe:
+        return
+    p = os.path.join(os.path.dirname(DATA), "applications", "kul-hatti.desktop")
+    text = f'[Desktop Entry]\nType=Application\nName=KÜL HATTI\nExec="{exe}"\nIcon={os.path.join(HERE, "ikon.png")}\nCategories=Game;\nTerminal=false\n'
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+    except OSError:
+        pass
+
+
 def certificates():
     """Paketteki Python'un sertifika listesi yok; sunucuya güvenli bağlanmak için gerekir."""
     try:
@@ -89,6 +104,7 @@ def main():
         # güncelleme bitince oyun kendini sys.executable ile yeniden açar: o da bu dosyadan geçsin
         sys.executable = os.environ.get("KH_ACICI") or sys.executable
         install()
+        shortcut()
         certificates()
         fonts()
         os.chdir(GAME)
