@@ -1,5 +1,10 @@
-name: Mac paketi
-on: workflow_dispatch
+name: Mac ve Linux paketi
+on:
+  workflow_dispatch:
+    inputs:
+      etiket:
+        description: 'Yayin etiketi (bos: yalniz dene, yayinlama)'
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -25,14 +30,58 @@ jobs:
           hdiutil attach cikti/KUL-HATTI-Mac.dmg -mountpoint /tmp/kh
           cp -R "/tmp/kh/KUL HATTI.app" /Applications/
           open "/Applications/KUL HATTI.app"
-          for i in 1 2 3 4; do sleep 12; screencapture -x "cikti/ekran$i.png" || true; done
+          sleep 25; screencapture -x cikti/ekran-mac.png || true
           ps ax | grep "[a]c.py"
           test ! -f "$HOME/Library/Application Support/KUL HATTI/hata.txt" || { cat "$HOME/Library/Application Support/KUL HATTI/hata.txt"; exit 1; }
           codesign --verify --deep --strict "/Applications/KUL HATTI.app"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: KUL-HATTI-Mac
+          name: mac
           path: |
             macvelinux/cikti/*.dmg
             macvelinux/cikti/*.png
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python yap.py linux
+        working-directory: macvelinux
+      - name: Dene ve pencerede ac
+        working-directory: macvelinux
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends xvfb imagemagick
+          mkdir /tmp/kh && tar xzf cikti/KUL-HATTI-Linux.tar.gz -C /tmp/kh
+          /tmp/kh/KUL-HATTI/python-x86_64/bin/python3 dene.py /tmp/kh/KUL-HATTI
+          Xvfb :5 -screen 0 1280x800x24 &
+          sleep 2; export DISPLAY=:5 SDL_AUDIODRIVER=dummy
+          /tmp/kh/KUL-HATTI/KUL-HATTI &
+          sleep 25; import -window root cikti/ekran-linux.png
+          ps ax | grep "[a]c.py"
+          test ! -f ~/.local/share/kul-hatti/hata.txt || { cat ~/.local/share/kul-hatti/hata.txt; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            macvelinux/cikti/*.tar.gz
+            macvelinux/cikti/*.png
+  yayin:
+    needs: [mac, linux]
+    if: inputs.etiket != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {merge-multiple: true}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ETIKET: ${{ inputs.etiket }}
+        run: |
+          printf '%s\n' "KÜL HATTI Mac ve Linux deneme sürümü. Oyun açıldıktan sonra kendini günceller." "" \
+            "**Mac** (macOS 11+): KUL-HATTI-Mac.dmg dosyasını aç, oyunu Uygulamalar'a sürükle. İlk açılışta uyarı çıkarsa: Sistem Ayarları > Gizlilik ve Güvenlik > Yine de Aç." "" \
+            "**Linux** (64 bit): arşivi bir klasöre çıkar, KUL-HATTI dosyasını çalıştır." > not.md
+          sha256sum KUL-HATTI-Mac.dmg KUL-HATTI-Linux.tar.gz
+          gh release create "$ETIKET" KUL-HATTI-Mac.dmg KUL-HATTI-Linux.tar.gz --repo "$GITHUB_REPOSITORY" --title "KÜL HATTI Mac ve Linux (deneme)" --notes-file not.md --latest=false
