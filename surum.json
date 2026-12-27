@@ -1,8 +1,8 @@
 {
- "surum": 318,
- "dosya": "kul-hatti-mobil-318.zip",
- "sha256": "06ad3f3f6ca8735863cc24d2d79d271f32a5c7af19549990a0f90542ae79316c",
- "boyut": 515642,
+ "surum": 319,
+ "dosya": "kul-hatti-mobil-319.zip",
+ "sha256": "12a446dc6dc1ca24438ac8680179b83ed07414b8389b94c4c0fe8361740bee6a",
+ "boyut": 516990,
  "apk": 4,
- "not": "OPERASYON setine iki yeni bıçak: Pençe ve Kelebek. Zayıf cihazlarda daha az bellek, takılan sayaç düzeltildi, maç herkes yüklenince başlar. Raund öncesi arkadaşına silah atabilirsin, yenisini alınca eski silahın yere düşer. Molotof hasarı azaldı, bombalara inceleme hareketi geldi, kendi bomban poligonda da yakar. Karambit takılıyken oyunun kapanması düzeltildi. Oyun çökerse hata kaydı kendiliğinden gönderilir. Sis arkasından vuran hileciler yakalanır, hileci çıkan maçta herkese ödül. Satın alma spamına sınır, güncelleme uyarı ekranı ve harita düzeltmeleri."
+ "not": "Lobide oyunun kapanması düzeltildi. Nişanı şüpheli bulunan biri raporlanınca raporun artık yanlış sayılmaz: vuruş sayıları yapımcıya gider, kararı o verir. Hileci çıkarsa raporlayana ödül gelir."
 }
