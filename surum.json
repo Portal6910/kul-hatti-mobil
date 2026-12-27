@@ -1,8 +1,8 @@
 {
- "surum": 317,
- "dosya": "kul-hatti-mobil-317.zip",
- "sha256": "033636492859f050847bcf67dde1ed5a236cc18a834f73385750078a83e1b661",
- "boyut": 498287,
+ "surum": 318,
+ "dosya": "kul-hatti-mobil-318.zip",
+ "sha256": "06ad3f3f6ca8735863cc24d2d79d271f32a5c7af19549990a0f90542ae79316c",
+ "boyut": 515642,
  "apk": 4,
- "not": "3 çok katlı harita, yenilenen KERVANSARAY, silah yarışı modu, yenilenen silahlar ve para düzeni."
+ "not": "OPERASYON setine iki yeni bıçak: Pençe ve Kelebek. Zayıf cihazlarda daha az bellek, takılan sayaç düzeltildi, maç herkes yüklenince başlar. Raund öncesi arkadaşına silah atabilirsin, yenisini alınca eski silahın yere düşer. Molotof hasarı azaldı, bombalara inceleme hareketi geldi, kendi bomban poligonda da yakar. Karambit takılıyken oyunun kapanması düzeltildi. Oyun çökerse hata kaydı kendiliğinden gönderilir. Sis arkasından vuran hileciler yakalanır, hileci çıkan maçta herkese ödül. Satın alma spamına sınır, güncelleme uyarı ekranı ve harita düzeltmeleri."
 }
