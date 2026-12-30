@@ -1,8 +1,8 @@
 {
- "surum": 324,
- "dosya": "kul-hatti-mobil-324.zip",
- "sha256": "e5b86e0b756f12c7587911df6a9f5fb2ef6162e4af9724d5b4a4c390cea0f833",
- "boyut": 694388,
+ "surum": 325,
+ "dosya": "kul-hatti-mobil-325.zip",
+ "sha256": "2e098db98c17e1946f17373a1dd0a538aecdcda28bba5bcba67ebeda3dc0f4f2",
+ "boyut": 695508,
  "apk": 4,
- "not": "ELDİVEN bölümü geldi: elindeki her silahta görünür, ikisi herkese açık. Kazandığın her oda maçı aldığın seviye puanı kadar KS verir, KS ile MAĞAZA'dan görünüm alınır. Her görünümün kendi ateş ve şarjör sesi oldu. CHAMPIONS'a iki Boran, iki Şahin-4, altın eldiven ve incelerken şarkının ritmiyle taşlaşan katana eklendi. Mavi Anti-Stres bıçağı herkese açık: incelerken stres çarkına dönüşür. NİHAİ olunca CHAMPIONS silahları tek tek açılır, tacın çalınırsa sahnesini görürsün. Dürbünsüz silahlarda sağ tık lazer nişangâh açar. Kelebek bıçağı parmaklarla açılır. Zırh çubuğu artık yarım zırhta yarıya kadar dolu."
+ "not": "İnternetin maçta koparsa oyun seni kendiliğinden aynı maça geri sokuyor, derecelide 90 saniye içinde dönersen KP gitmiyor. ATEŞ'in lazer kılıcı artık 18 saniye sürüyor ve 1.35 kat hız veriyor. CHAMPIONS 2 bitirişleri üst katlarda da görünüyor. HIZIR yüksekten rampaya atlayanı hileci sanmıyor."
 }
