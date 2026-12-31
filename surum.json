@@ -1,8 +1,8 @@
 {
- "surum": 325,
- "dosya": "kul-hatti-mobil-325.zip",
- "sha256": "2e098db98c17e1946f17373a1dd0a538aecdcda28bba5bcba67ebeda3dc0f4f2",
- "boyut": 695508,
+ "surum": 326,
+ "dosya": "kul-hatti-mobil-326.zip",
+ "sha256": "6a7ef19097be5fc876a517cd76a999d7e9758ed9a12cb4f86d427ee5f2280ce1",
+ "boyut": 3304594,
  "apk": 4,
- "not": "İnternetin maçta koparsa oyun seni kendiliğinden aynı maça geri sokuyor, derecelide 90 saniye içinde dönersen KP gitmiyor. ATEŞ'in lazer kılıcı artık 18 saniye sürüyor ve 1.35 kat hız veriyor. CHAMPIONS 2 bitirişleri üst katlarda da görünüyor. HIZIR yüksekten rampaya atlayanı hileci sanmıyor."
+ "not": "Karakterler baştan modellendi. Oyun artık İngilizce de var. ATEŞ kılıcını yerden çekiyor, Fatih Boran efekt kazandı, yürüme ve iniş sesleri yenilendi. Yeni bıçaklar: Kunai, Yelpaze, TATLIŞ ve Yumruk. Flaş bombası geldi. Maç ararken menülerde gezebilirsin."
 }
