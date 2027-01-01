@@ -1,8 +1,8 @@
 {
- "surum": 326,
- "dosya": "kul-hatti-mobil-326.zip",
- "sha256": "6a7ef19097be5fc876a517cd76a999d7e9758ed9a12cb4f86d427ee5f2280ce1",
- "boyut": 3304594,
+ "surum": 327,
+ "dosya": "kul-hatti-mobil-327.zip",
+ "sha256": "8ec19352cb1134a796c3301602e7b6140ab010cb8c84dc4943b7446f4a39c678",
+ "boyut": 3311684,
  "apk": 4,
- "not": "Karakterler baştan modellendi. Oyun artık İngilizce de var. ATEŞ kılıcını yerden çekiyor, Fatih Boran efekt kazandı, yürüme ve iniş sesleri yenilendi. Yeni bıçaklar: Kunai, Yelpaze, TATLIŞ ve Yumruk. Flaş bombası geldi. Maç ararken menülerde gezebilirsin."
+ "not": "CHAMPIONS bitirişleri artık kasmıyor. PUS'un Yankı'sı düşmanların o anki yerini gösterip yavaşça kayboluyor, Derin Yankı 5 saniye canlı gösteriyor. Düşen silahların halkası kalktı; artık sekip yere yatıyorlar."
 }
